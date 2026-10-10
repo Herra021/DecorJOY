@@ -1,8 +1,9 @@
 const mongoose = require("mongoose");
+const { env } = require("./env");
 const { logger } = require("../utils/logger");
 
 const connectDB = async (maxRetries = 5, initialDelayMs = 1000) => {
-  const mongoUri = process.env.MONGO_URI;
+  const mongoUri = env.MONGO_URI;
   if (!mongoUri) {
     throw new Error("MONGO_URI is not defined");
   }
