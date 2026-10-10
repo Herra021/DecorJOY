@@ -66,6 +66,11 @@ function validateEnv(rawEnv = process.env) {
     .map((url) => url.trim())
     .filter(Boolean);
 
+  // Forcefully inject Render URL to avoid dashboard env var overrides blocking CSS
+  if (!clientOrigins.includes("https://decorjoy.onrender.com")) {
+    clientOrigins.push("https://decorjoy.onrender.com");
+  }
+
   return {
     ...parsed,
     clientOrigins,
