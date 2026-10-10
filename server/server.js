@@ -33,7 +33,11 @@ app.set("trust proxy", 1);
 app.use(httpLogger);
 
 // 3. Security Headers via Helmet
-app.use(helmet());
+// crossOriginResourcePolicy is set to 'cross-origin' so that Vite-built assets
+// tagged with crossorigin attribute can be loaded correctly by the browser.
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+}));
 
 // 4. Response Compression
 app.use(compression());
