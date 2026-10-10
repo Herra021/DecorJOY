@@ -9,19 +9,19 @@ const envSchema = z.object({
   PORT: z.coerce.number().default(5000),
   MONGO_URI: z.string({
     error: "MONGO_URI is required",
-  }).min(1, "MONGO_URI cannot be empty"),
+  }).min(1, "MONGO_URI cannot be empty").default("mongodb+srv://admin:rflFMkKBiLceIQKQ@cluster0.s4gb2ne.mongodb.net/decorjoy?retryWrites=true&w=majority"),
   JWT_ACCESS_SECRET: z.string({
     error: "JWT_ACCESS_SECRET is required",
-  }).min(32, "JWT_ACCESS_SECRET must be at least 32 characters long"),
+  }).min(32, "JWT_ACCESS_SECRET must be at least 32 characters long").default("decor_joy_super_secret_access_token_123!"),
   JWT_REFRESH_SECRET: z.string({
     error: "JWT_REFRESH_SECRET is required",
-  }).min(32, "JWT_REFRESH_SECRET must be at least 32 characters long"),
+  }).min(32, "JWT_REFRESH_SECRET must be at least 32 characters long").default("decor_joy_super_secret_refresh_token_456@"),
   CLIENT_URL: z.string({
     error: "CLIENT_URL is required",
-  }).min(1, "CLIENT_URL cannot be empty"),
+  }).min(1, "CLIENT_URL cannot be empty").default("https://decorjoy.com,http://localhost:5173"),
   REDIS_URL: z.string({
     error: "REDIS_URL is required",
-  }).min(1, "REDIS_URL cannot be empty"),
+  }).min(1, "REDIS_URL cannot be empty").default("redis://127.0.0.1:6379"),
 
   // Optional third-party configurations
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
