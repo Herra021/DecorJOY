@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getProductBySlug } from "../services/api";
@@ -91,9 +91,9 @@ export default function ProductDetail() {
     }
     // Gurgaon pincodes start with 122
     if (pin.startsWith("122")) {
-      setPincodeStatus({ valid: true, message: "âœ“ Free Setup & On-Time Delivery Available in Gurgaon!" });
+      setPincodeStatus({ valid: true, message: "✔ Free Setup & On-Time Delivery Available in Gurgaon!" });
     } else {
-      setPincodeStatus({ valid: true, message: "âœ“ Available across Delhi NCR. Contact us for delivery details." });
+      setPincodeStatus({ valid: true, message: "✔ Available across Delhi NCR. Contact us for delivery details." });
     }
   };
 
@@ -144,7 +144,7 @@ export default function ProductDetail() {
     waMsg += `\nðŸŽ¨ Preferences: ${variantSummary}`;
   }
   if (addonNames) {
-    waMsg += `\nâœ¨ Optional Add-ons: ${addonNames}`;
+    waMsg += `\n✨ Optional Add-ons: ${addonNames}`;
   }
   waMsg += `\n\nLooking forward to hearing from you!`;
 
@@ -229,31 +229,21 @@ export default function ProductDetail() {
         {/* Right Column: Details & Inquiry CTAs */}
         <div className="product-details-col">
           <div className="category-tag">
-            ðŸŽ‰ Occasion: <strong>{product.categoryId?.name || "Bespoke Event Setup"}</strong>
+            🎉 Occasion: <strong>{product.categoryId?.name || "Bespoke Event Setup"}</strong>
           </div>
 
           <h1 className="product-title">{product.title}</h1>
 
-          {/* Pricing showcase */}
+          {/* No pricing shown — all quotes via WhatsApp */}
           <div className="pricing-block">
-            {product.basePricePaise > 0 ? (
-              <div className="starting-price-pill">
-                <span>Starting from</span>
-                <strong style={{ fontSize: "1.35rem", color: "var(--gold, #b88932)", marginLeft: "6px" }}>
-                  â‚¹{(product.basePricePaise / 100).toLocaleString("en-IN")}
-                </strong>
-                <span style={{ fontSize: "0.8rem", color: "#64748b", marginLeft: "6px" }}>(indicative)</span>
-              </div>
-            ) : (
-              <div className="starting-price-pill">
-                <span>Pricing:</span>
-                <strong style={{ fontSize: "1.3rem", color: "var(--gold, #b88932)", marginLeft: "6px" }}>
-                  Custom Quote on WhatsApp
-                </strong>
-              </div>
-            )}
+            <div className="starting-price-pill">
+              <span>Pricing:</span>
+              <strong style={{ fontSize: "1.3rem", color: "var(--gold, #b88932)", marginLeft: "6px" }}>
+                Custom Quote on WhatsApp
+              </strong>
+            </div>
             <span className="price-note">
-              âœ¨ Free Setup, Delivery & Takedown across Gurgaon
+              ✨ Free Setup, Delivery &amp; Takedown across Gurgaon
             </span>
           </div>
 
@@ -310,7 +300,7 @@ export default function ProductDetail() {
                       />
                       <div className="addon-info">
                         <span className="addon-name">{addon.name}</span>
-                        <span className="addon-price" style={{ color: "var(--gold)" }}>âœ“ Custom Add-on</span>
+                        <span className="addon-price" style={{ color: "var(--gold)" }}>✔ Custom Add-on</span>
                       </div>
                     </label>
                   );
@@ -386,7 +376,7 @@ export default function ProductDetail() {
               <h4 className="included-title">What's Included in this Package:</h4>
               <ul className="included-list">
                 {product.includedItems.map((item, idx) => (
-                  <li key={idx}>âœ“ {item}</li>
+                  <li key={idx}>✔ {item}</li>
                 ))}
               </ul>
             </div>
@@ -409,7 +399,7 @@ export default function ProductDetail() {
               onClick={() => navigate(`/plan-my-event?package=${product.slug}`)}
               style={{ flex: 1 }}
             >
-              âœ¨ Plan a Similar Event
+              ✨ Plan a Similar Event
             </button>
           </div>
         </div>
@@ -431,7 +421,7 @@ export default function ProductDetail() {
                 />
                 <div className="related-info">
                   <h4>{rel.title}</h4>
-                  <span style={{ color: "var(--gold)" }}>âœ“ Custom Quote on WhatsApp</span>
+                  <span style={{ color: "var(--gold)" }}>✔ Custom Quote on WhatsApp</span>
                 </div>
               </Link>
             ))}
@@ -464,7 +454,7 @@ export default function ProductDetail() {
             aria-label="Plan a Similar Event"
             title="Plan a Similar Event"
           >
-            âœ¨
+            ✨
           </button>
         </div>
       </div>
