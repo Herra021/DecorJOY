@@ -18,7 +18,7 @@ const envSchema = z.object({
   }).min(32, "JWT_REFRESH_SECRET must be at least 32 characters long").default("decor_joy_super_secret_refresh_token_456@"),
   CLIENT_URL: z.string({
     error: "CLIENT_URL is required",
-  }).min(1, "CLIENT_URL cannot be empty").default("https://decorjoy.com,http://localhost:5173"),
+  }).min(1, "CLIENT_URL cannot be empty").default("https://decorjoy.com,https://decorjoy.onrender.com,http://localhost:5173"),
   REDIS_URL: z.string({
     error: "REDIS_URL is required",
   }).min(1, "REDIS_URL cannot be empty").default("redis://127.0.0.1:6379"),
