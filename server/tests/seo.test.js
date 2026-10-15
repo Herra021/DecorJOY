@@ -90,7 +90,7 @@ describe("SEO & Local Search Endpoints and Workers", () => {
     assert.ok(res.text.includes("/locations/cyber-city"), "Must contain Cyber City locality URL");
     assert.ok(res.text.includes("/locations/sohna-road"), "Must contain Sohna Road locality URL");
     assert.ok(res.text.includes("/locations/sector-57-gurugram"), "Must contain Sector 57 locality URL");
-    assert.ok(res.text.includes("/shop?category=birthday"), "Must contain category URLs");
+    assert.ok(res.text.includes("/gallery?category=birthday"), "Must contain category URLs");
     assert.ok(res.text.includes("/p/luxury-balloon-arch"), "Must contain product URLs");
   });
 
@@ -131,11 +131,10 @@ describe("SEO & Local Search Endpoints and Workers", () => {
     assert.ok(res.text.includes("Decor Joy"), "Heading must contain brand title");
   });
 
-  test("Prerendered HTML: GET /shop returns real HTML with <h1> heading", { skip: !clientDistExists }, async () => {
-    const res = await request(app).get("/shop");
+  test("Prerendered HTML: GET /gallery returns real HTML with <h1> heading", { skip: !clientDistExists }, async () => {
+    const res = await request(app).get("/gallery");
     assert.strictEqual(res.status, 200);
     assert.ok(res.text.includes("<h1"), 'Page must contain "<h1" tag');
-    assert.ok(res.text.includes("Celebration Catalog"), "Heading must contain shop title");
   });
 
   test("Prerendered HTML: GET /about returns real HTML with <h1> heading", { skip: !clientDistExists }, async () => {

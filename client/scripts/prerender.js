@@ -19,7 +19,6 @@ const SSR_DIR = path.resolve(CLIENT_ROOT, "dist-ssr");
 
 const ROUTES_TO_PRERENDER = [
   "/",
-  "/shop",
   "/about",
   "/contact",
   "/gallery",

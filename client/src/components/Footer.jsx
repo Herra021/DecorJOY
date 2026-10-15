@@ -116,8 +116,8 @@ function Footer() {
             <h4 className="footer-col-title">Quick Links</h4>
             <ul className="footer-links-list">
               <li><Link to="/">Home</Link></li>
-              <li><Link to="/shop">Decoration Packages</Link></li>
-              <li><Link to="/gallery">Photo Gallery</Link></li>
+              <li><Link to="/gallery">Decoration Gallery</Link></li>
+              <li><Link to="/plan-my-event">Plan My Event</Link></li>
               <li><Link to="/about">About Us & Quality</Link></li>
               <li><Link to="/contact">Book / Contact</Link></li>
             </ul>
@@ -127,11 +127,11 @@ function Footer() {
           <div className="footer-col">
             <h4 className="footer-col-title">Celebrations</h4>
             <ul className="footer-links-list">
-              <li><Link to="/shop?category=Birthdays">Birthday Ring Arches</Link></li>
-              <li><Link to="/shop?category=Anniversaries">Romantic Terraces & Cabanas</Link></li>
-              <li><Link to="/shop?category=Baby%20Showers">Baby Showers & Cloud Themes</Link></li>
-              <li><Link to="/shop?category=Proposals">Marry Me Neon Proposals</Link></li>
-              <li><Link to="/shop?category=Special%20Celebrations">Haldi & Mehendi Backdrops</Link></li>
+              <li><Link to="/gallery?category=Birthday">Birthday Ring Arches</Link></li>
+              <li><Link to="/gallery?category=Anniversary">Romantic Terraces & Cabanas</Link></li>
+              <li><Link to="/gallery?category=Baby%20Shower">Baby Showers & Cloud Themes</Link></li>
+              <li><Link to="/gallery?category=Proposal">Marry Me Neon Proposals</Link></li>
+              <li><Link to="/gallery?category=Corporate">Corporate Milestone Setups</Link></li>
             </ul>
           </div>
 

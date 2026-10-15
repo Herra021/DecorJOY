@@ -111,9 +111,22 @@ const submissionLimiter = rateLimit({
   },
 });
 
+// 5. Review Rate Limiter: 5 reviews per 10 minutes on POST /api/testimonials
+const reviewLimiter = rateLimit({
+  windowMs: 10 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: new ResilientStore("rl:review:"),
+  message: {
+    message: "Too many reviews submitted from this IP, please try again after a few minutes",
+  },
+});
+
 module.exports = {
   globalLimiter,
   inquiryLimiter,
   loginLimiter,
   submissionLimiter,
+  reviewLimiter,
 };

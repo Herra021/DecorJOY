@@ -22,8 +22,8 @@ export default function LocalityPage() {
       <div className="locality-not-found">
         <h1>Location Not Found</h1>
         <p>We serve all across Gurugram! Explore our full catalogue of decoration packages.</p>
-        <Link to="/shop" className="locality-cta-btn">
-          View All Packages
+        <Link to="/gallery" className="locality-cta-btn">
+          View Decor Gallery
         </Link>
       </div>
     );
@@ -103,8 +103,8 @@ export default function LocalityPage() {
           </div>
 
           <div className="locality-actions">
-            <Link to="/shop" className="locality-cta-btn primary">
-              Browse Decoration Packages
+            <Link to="/gallery" className="locality-cta-btn primary">
+              Browse Decoration Gallery
             </Link>
             <a
               href={waUrl}
@@ -224,8 +224,8 @@ export default function LocalityPage() {
               Lock in your preferred date and slot online, or talk to our lead decorator on WhatsApp.
             </p>
             <div className="footer-cta-buttons">
-              <Link to="/shop" className="locality-cta-btn primary">
-                Explore Packages
+              <Link to="/gallery" className="locality-cta-btn primary">
+                Explore Gallery
               </Link>
               <a
                 href={waUrl}

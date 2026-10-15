@@ -48,8 +48,6 @@ export function render(url) {
             <ServerLayout>
               <Routes>
                 <Route path="/" element={<Home />} />
-                // <Route path="/shop" element={<Shop />} /> removed
-                <Route path="/services" element={<Shop />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/gallery" element={<Gallery />} />

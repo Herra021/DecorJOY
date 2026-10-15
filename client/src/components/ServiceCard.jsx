@@ -48,7 +48,7 @@ function ServiceCard({ service }) {
   const categoryName = categoryId?.name || category || "Event Decor";
   const displayRating = ratingAvg || rating;
 
-  const targetLink = slug ? `/p/${slug}` : `/shop`;
+  const targetLink = slug ? `/p/${slug}` : `/gallery`;
 
   return (
     <div className="service-card" tabIndex="0" {...prefetchProps}>

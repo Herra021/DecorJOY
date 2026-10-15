@@ -54,8 +54,8 @@ function Hero() {
             <Link to="/plan-my-event" className="btn btn-gold hero-btn-sub">
               ✨ Plan My Event
             </Link>
-            <Link to="/shop" className="hero-catalog-link">
-              Browse Showcase Catalogue ➔
+            <Link to="/gallery" className="btn btn-outline hero-btn-sub">
+              🖼️ View Gallery
             </Link>
           </div>
 

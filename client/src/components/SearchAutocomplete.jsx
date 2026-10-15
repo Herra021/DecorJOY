@@ -78,14 +78,14 @@ function SearchAutocomplete({ placeholder = "Search setups, themes, colors...", 
     } else if (item.slug) {
       navigate(`/p/${item.slug}`);
     } else {
-      navigate(`/shop?q=${encodeURIComponent(item.title)}`);
+      navigate(`/gallery?q=${encodeURIComponent(item.title)}`);
     }
   };
 
   const handleSubmitSearch = () => {
     if (query.trim()) {
       setIsOpen(false);
-      navigate(`/shop?q=${encodeURIComponent(query.trim())}`);
+      navigate(`/gallery?q=${encodeURIComponent(query.trim())}`);
     }
   };
 

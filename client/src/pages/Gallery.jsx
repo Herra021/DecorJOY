@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import GalleryCard from "../components/GalleryCard";
 import { getGallery } from "../services/api";
 import { usePublicSettings } from "../context/SettingsContext";
@@ -16,11 +16,35 @@ const PAGE_SIZE = 60;
 
 function Gallery() {
   const { cleanWhatsapp } = usePublicSettings();
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  const queryParam = searchParams.get("q");
+
+  const [activeCategory, setActiveCategory] = useState(() => {
+    if (categoryParam) {
+      const match = GALLERY_CATEGORIES.find(
+        (c) => c.toLowerCase() === categoryParam.toLowerCase()
+      );
+      return match || "All";
+    }
+    return "All";
+  });
+  const [searchQuery, setSearchQuery] = useState(queryParam || "");
   const [sortBy, setSortBy] = useState("recommended");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedImage, setSelectedImage] = useState(null);
+
+  useEffect(() => {
+    if (categoryParam) {
+      const match = GALLERY_CATEGORIES.find(
+        (c) => c.toLowerCase() === categoryParam.toLowerCase()
+      );
+      if (match) setActiveCategory(match);
+    }
+    if (queryParam !== null) {
+      setSearchQuery(queryParam || "");
+    }
+  }, [categoryParam, queryParam]);
 
   // Optional backend API query to merge dynamic items if server is active
   const {

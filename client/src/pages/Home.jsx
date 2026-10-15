@@ -10,6 +10,7 @@ import CallButton from "../components/CallButton";
 import { LoadingSkeleton } from "../components/common/LoadingSkeleton";
 import { ErrorState } from "../components/common/ErrorState";
 import { getPublicProducts, getGallery, getTestimonials } from "../services/api";
+import WriteReviewForm from "../components/WriteReviewForm";
 import { usePublicSettings } from "../context/SettingsContext";
 import { DECOR_GALLERY } from "../data/decorGalleryData";
 import { FALLBACK_PRODUCTS, FALLBACK_TESTIMONIALS } from "../data/fallbackData";
@@ -19,10 +20,11 @@ import "../styles/services.css";
 import "../styles/gallery.css";
 
 function Home() {
+  const [showReviewForm, setShowReviewForm] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
 
   // Close lightbox on Escape key
-  const closeLightbox = useCallback(() => closeLightbox(), []);
+  const closeLightbox = useCallback(() => setSelectedImage(null), []);
   useEffect(() => {
     if (!selectedImage) return;
     const onKey = (e) => { if (e.key === "Escape") closeLightbox(); };
@@ -80,6 +82,7 @@ function Home() {
   const {
     data: testimonialsData,
     isLoading: isTestimonialsLoading,
+    refetch: refetchTestimonials,
   } = useQuery({
     queryKey: ["home-testimonials"],
     queryFn: async () => {
@@ -147,8 +150,8 @@ function Home() {
           )}
 
           <div style={{ textAlign: "center", marginTop: "45px" }}>
-            <Link to="/shop" className="btn btn-gold">
-              Explore All Setups & Packages 🎈
+            <Link to="/gallery" className="btn btn-gold">
+              Explore Complete Gallery 🎈
             </Link>
           </div>
         </div>
@@ -279,6 +282,27 @@ function Home() {
               ))}
             </div>
           )}
+
+          {/* Write a Review Button */}
+          <div style={{ textAlign: "center", marginTop: "36px" }}>
+            <button
+              type="button"
+              className="btn btn-gold"
+              onClick={() => setShowReviewForm(true)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                minHeight: "44px",
+                padding: "12px 28px",
+                fontSize: "1rem",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              <span>✍️</span> Write a Review
+            </button>
+          </div>
         </div>
       </section>
 
@@ -340,6 +364,72 @@ function Home() {
                 className="btn btn-whatsapp"
               />
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Write Review Modal */}
+      {showReviewForm && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setShowReviewForm(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            backgroundColor: "rgba(15, 20, 18, 0.7)",
+            backdropFilter: "blur(6px)",
+            zIndex: 2100,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+            overflowY: "auto",
+          }}
+        >
+          <div
+            className="modal-content"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "100%",
+              maxWidth: "540px",
+              background: "var(--white)",
+              borderRadius: "var(--radius-xl)",
+              boxShadow: "var(--shadow-lg)",
+              padding: "28px",
+              position: "relative",
+              animation: "modalFadeIn 0.25s ease-out",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setShowReviewForm(false)}
+              aria-label="Close modal"
+              style={{
+                position: "absolute",
+                top: "16px",
+                right: "16px",
+                background: "var(--surface-alt)",
+                border: "1px solid var(--border-subtle)",
+                borderRadius: "50%",
+                width: "44px",
+                height: "44px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+                fontSize: "1.2rem",
+                color: "var(--text)",
+              }}
+            >
+              ✕
+            </button>
+            <WriteReviewForm
+              onSuccess={() => {
+                setShowReviewForm(false);
+                if (refetchTestimonials) refetchTestimonials();
+              }}
+              onCancel={() => setShowReviewForm(false)}
+            />
           </div>
         </div>
       )}

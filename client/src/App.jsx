@@ -14,7 +14,7 @@ import CookieConsentBanner from "./components/CookieConsentBanner";
 
 // Storefront Pages (Route-level code splitting with React.lazy)
 const Home = React.lazy(() => import("./pages/Home"));
-const Shop = React.lazy(() => import("./pages/Shop"));
+
 const ProductDetail = React.lazy(() => import("./pages/ProductDetail"));
 const Gallery = React.lazy(() => import("./pages/Gallery"));
 const About = React.lazy(() => import("./pages/About"));
@@ -131,8 +131,8 @@ function App() {
             {/* Customer Website Routes */}
             <Route path="/" element={<CustomerLayout />}>
               <Route index element={<Home />} />
-              <Route path="shop" element={<Shop />} />
-              <Route path="services" element={<Shop />} />
+              
+              
               <Route path="p/:slug" element={<ProductDetail />} />
               <Route path="plan-my-event" element={<PlanMyEvent />} />
               <Route path="gallery" element={<Gallery />} />

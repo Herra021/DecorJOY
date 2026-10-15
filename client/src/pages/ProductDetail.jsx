@@ -153,7 +153,7 @@ export default function ProductDetail() {
   const productSchema = buildProductJsonLd(product, business);
   const breadcrumbSchema = buildBreadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Catalog", url: "/shop" },
+    { name: "Gallery", url: "/gallery" },
     { name: product.title, url: `/p/${product.slug}` },
   ]);
 
@@ -176,7 +176,7 @@ export default function ProductDetail() {
       <nav className="container product-breadcrumb" aria-label="Breadcrumb">
         <Link to="/">Home</Link>
         <span>/</span>
-        <Link to="/shop">Catalog</Link>
+        <Link to="/gallery">Gallery</Link>
         <span>/</span>
         <span className="current">{product.title}</span>
       </nav>

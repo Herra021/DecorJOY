@@ -7,20 +7,18 @@ const {
   deleteTestimonial,
 } = require("../controllers/testimonialController");
 const { protect, authorize } = require("../middleware/authMiddleware");
+const { reviewLimiter } = require("../middleware/rateLimiter");
 const {
   validateBody,
   createTestimonialSchema,
   updateTestimonialSchema,
 } = require("../validators/schemas");
 
-// Public route
+// Public routes: fetch testimonials and submit new review
 router.get("/", getTestimonials);
-
-// Protected admin routes
 router.post(
   "/",
-  protect,
-  authorize("owner", "staff"),
+  reviewLimiter,
   validateBody(createTestimonialSchema),
   createTestimonial
 );

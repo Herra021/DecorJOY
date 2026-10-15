@@ -32,16 +32,16 @@ function CustomerBottomNav() {
         <span className="bottom-tab-label">Home</span>
       </NavLink>
 
-      {/* Catalog Setups */}
+      {/* Gallery Setups */}
       <NavLink
-        to="/shop"
+        to="/gallery"
         className={({ isActive }) =>
           isActive ? "bottom-tab-item active" : "bottom-tab-item"
         }
-        aria-label="Catalog Packages"
+        aria-label="Decor Gallery"
       >
-        <span className="bottom-tab-icon">🎈</span>
-        <span className="bottom-tab-label">Catalog</span>
+        <span className="bottom-tab-icon">🖼️</span>
+        <span className="bottom-tab-label">Gallery</span>
       </NavLink>
 
       {/* Plan My Event / Purpose Forms */}

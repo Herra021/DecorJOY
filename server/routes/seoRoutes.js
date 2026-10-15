@@ -9,7 +9,6 @@ const BASE_URL = "https://decorjoygurgaon.com";
 
 const STATIC_ROUTES = [
   { path: "/", priority: "1.0", changefreq: "daily" },
-  { path: "/shop", priority: "0.9", changefreq: "daily" },
   { path: "/about", priority: "0.7", changefreq: "monthly" },
   { path: "/contact", priority: "0.8", changefreq: "monthly" },
   { path: "/gallery", priority: "0.8", changefreq: "weekly" },
@@ -96,7 +95,7 @@ router.get("/sitemap.xml", async (req, res, next) => {
         // 3. Category Pages
         for (const cat of categories) {
           xml += `  <url>\n`;
-          xml += `    <loc>${escapeXml(`${BASE_URL}/shop?category=${cat.slug}`)}</loc>\n`;
+          xml += `    <loc>${escapeXml(`${BASE_URL}/gallery?category=${cat.slug}`)}</loc>\n`;
           xml += `    <lastmod>${formatDate(cat.updatedAt)}</lastmod>\n`;
           xml += `    <changefreq>weekly</changefreq>\n`;
           xml += `    <priority>0.8</priority>\n`;

@@ -216,7 +216,7 @@ function ProductQuickViewModal() {
             {/* Actions */}
             <div style={{ display: "flex", gap: "10px", marginTop: "16px", flexWrap: "wrap" }}>
               <Link
-                to={product.slug ? `/p/${product.slug}` : "/shop"}
+                to={product.slug ? `/p/${product.slug}` : "/gallery"}
                 className="btn btn-gold"
                 onClick={() => setQuickViewProduct(null)}
                 style={{ flex: 1, minHeight: "44px", textAlign: "center", textDecoration: "none", display: "inline-flex", alignItems: "center", justifyContent: "center" }}

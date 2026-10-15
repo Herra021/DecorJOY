@@ -55,7 +55,7 @@ function Navbar() {
   const handleCategoryClick = (category) => {
     setIsCategoryMenuOpen(false);
     closeMobileMenu();
-    navigate(`/shop?category=${encodeURIComponent(category)}`);
+    navigate(`/gallery?category=${encodeURIComponent(category)}`);
   };
 
   return (
@@ -151,30 +151,13 @@ function Navbar() {
                     </button>
                   ))}
                   <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "8px", marginTop: "4px" }}>
-                    <Link
-                      to="/shop"
-                      onClick={() => setIsCategoryMenuOpen(false)}
-                      style={{
-                        display: "block",
-                        textAlign: "center",
-                        fontSize: "0.82rem",
-                        fontWeight: 700,
-                        color: "var(--dark-gold)",
-                        padding: "6px",
-                      }}
-                    >
-                      View All Setups Catalog ➔
-                    </Link>
+                    
                   </div>
                 </div>
               )}
             </li>
 
-            <li>
-              <NavLink to="/shop" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
-                Shop Setups
-              </NavLink>
-            </li>
+            
 
             <li>
               <NavLink to="/plan-my-event" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
@@ -286,8 +269,8 @@ function Navbar() {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/shop" className={({ isActive }) => (isActive ? "mobile-nav-link active" : "mobile-nav-link")} onClick={closeMobileMenu}>
-              Shop Setups & Packages
+            <NavLink to="/gallery" className={({ isActive }) => (isActive ? "mobile-nav-link active" : "mobile-nav-link")} onClick={closeMobileMenu}>
+              🖼️ Decoration Gallery
             </NavLink>
           </li>
           <li>
@@ -299,7 +282,7 @@ function Navbar() {
           {/* Category List in Mobile Drawer */}
           <li style={{ padding: "8px 0" }}>
             <span style={{ fontSize: "0.75rem", fontWeight: 800, textTransform: "uppercase", color: "var(--text-muted)" }}>
-              Shop By Occasion
+              Browse By Occasion
             </span>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "8px", paddingLeft: "10px" }}>
               {CATEGORY_ITEMS.map((item) => (
