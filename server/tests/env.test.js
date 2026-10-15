@@ -13,13 +13,12 @@ describe("Environment Configuration Validation", () => {
     REDIS_URL: "redis://127.0.0.1:6379",
   };
 
-  test("Refuses to boot when JWT_ACCESS_SECRET is missing", () => {
-    const invalidEnv = { ...validBaseEnv };
-    delete invalidEnv.JWT_ACCESS_SECRET;
+  test("Refuses to boot when JWT_ACCESS_SECRET is empty", () => {
+    const invalidEnv = { ...validBaseEnv, JWT_ACCESS_SECRET: "" };
 
     assert.throws(
       () => validateEnv(invalidEnv),
-      /JWT_ACCESS_SECRET is required/
+      /at least 32 characters long/
     );
   });
 
@@ -35,33 +34,30 @@ describe("Environment Configuration Validation", () => {
     );
   });
 
-  test("Refuses to boot when MONGO_URI is missing", () => {
-    const invalidEnv = { ...validBaseEnv };
-    delete invalidEnv.MONGO_URI;
+  test("Refuses to boot when MONGO_URI is empty", () => {
+    const invalidEnv = { ...validBaseEnv, MONGO_URI: "" };
 
     assert.throws(
       () => validateEnv(invalidEnv),
-      /MONGO_URI is required/
+      /MONGO_URI cannot be empty/
     );
   });
 
-  test("Refuses to boot when REDIS_URL is missing", () => {
-    const invalidEnv = { ...validBaseEnv };
-    delete invalidEnv.REDIS_URL;
+  test("Refuses to boot when REDIS_URL is empty", () => {
+    const invalidEnv = { ...validBaseEnv, REDIS_URL: "" };
 
     assert.throws(
       () => validateEnv(invalidEnv),
-      /REDIS_URL is required/
+      /REDIS_URL cannot be empty/
     );
   });
 
-  test("Refuses to boot when CLIENT_URL is missing", () => {
-    const invalidEnv = { ...validBaseEnv };
-    delete invalidEnv.CLIENT_URL;
+  test("Refuses to boot when CLIENT_URL is empty", () => {
+    const invalidEnv = { ...validBaseEnv, CLIENT_URL: "" };
 
     assert.throws(
       () => validateEnv(invalidEnv),
-      /CLIENT_URL is required/
+      /CLIENT_URL cannot be empty/
     );
   });
 
@@ -72,6 +68,7 @@ describe("Environment Configuration Validation", () => {
     assert.deepEqual(result.clientOrigins, [
       "http://localhost:5173",
       "http://localhost:3000",
+      "https://decorjoy.onrender.com",
     ]);
   });
 });

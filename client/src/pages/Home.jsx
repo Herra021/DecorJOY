@@ -148,7 +148,7 @@ function Home() {
 
           <div style={{ textAlign: "center", marginTop: "45px" }}>
             <Link to="/shop" className="btn btn-gold">
-              Explore All Setups & Packages ðŸŽˆ
+              Explore All Setups & Packages 🎈
             </Link>
           </div>
         </div>
@@ -186,7 +186,7 @@ function Home() {
 
           <div style={{ textAlign: "center", marginTop: "45px" }}>
             <Link to="/gallery" className="btn btn-gold">
-              Explore Full Photo Gallery ðŸ“¸
+              Explore Full Photo Gallery 📸
             </Link>
           </div>
         </div>
@@ -206,7 +206,7 @@ function Home() {
 
           <div className="why-choose-grid">
             <div className="why-card">
-              <div className="why-icon-box">ðŸŽ¨</div>
+              <div className="why-icon-box">🎨</div>
               <h3 className="why-card-title">Creative Designs</h3>
               <p className="why-card-desc">
                 Fresh, contemporary balloon aesthetics, bespoke color palettes, and captivating focal points tailored to your vision.
@@ -214,7 +214,7 @@ function Home() {
             </div>
 
             <div className="why-card">
-              <div className="why-icon-box">âœ¨</div>
+              <div className="why-icon-box">✨</div>
               <h3 className="why-card-title">Personalized Decorations</h3>
               <p className="why-card-desc">
                 Every event is customized with tailored names, ages, themes, floral touches, and glowing LED neon letters.
@@ -222,7 +222,7 @@ function Home() {
             </div>
 
             <div className="why-card">
-              <div className="why-icon-box">ðŸ’Ž</div>
+              <div className="why-icon-box">💎</div>
               <h3 className="why-card-title">Quality Materials</h3>
               <p className="why-card-desc">
                 We use high-grade, durable latex and chrome balloons, premium fabrics, and spotless props that look exquisite in photos.
@@ -230,7 +230,7 @@ function Home() {
             </div>
 
             <div className="why-card">
-              <div className="why-icon-box">â±ï¸</div>
+              <div className="why-icon-box">⏱️</div>
               <h3 className="why-card-title">On-Time Setup</h3>
               <p className="why-card-desc">
                 Punctuality is our core commitment. We arrive and execute seamlessly well before your guests arrive.
@@ -238,7 +238,7 @@ function Home() {
             </div>
 
             <div className="why-card">
-              <div className="why-icon-box">ðŸ·ï¸</div>
+              <div className="why-icon-box">🏷️</div>
               <h3 className="why-card-title">Affordable Packages</h3>
               <p className="why-card-desc">
                 Honest, transparent pricing without hidden fees, giving you luxury event styling at pocket-friendly rates.
@@ -246,7 +246,7 @@ function Home() {
             </div>
 
             <div className="why-card">
-              <div className="why-icon-box">ðŸ“</div>
+              <div className="why-icon-box">📍</div>
               <h3 className="why-card-title">Serving Gurgaon Since 2021</h3>
               <p className="why-card-desc">
                 Trusted by hundreds of families across DLF, Golf Course Road, Sohna Road, and Sector 57 Gurugram.
@@ -300,7 +300,7 @@ function Home() {
               className="btn btn-whatsapp"
             />
             <Link to="/contact" className="btn btn-gold">
-              Submit Booking Form ðŸ“
+              Submit Booking Form 📋
             </Link>
           </div>
         </div>
@@ -315,7 +315,7 @@ function Home() {
               onClick={() => closeLightbox()}
               aria-label="Close modal"
             >
-              âœ•
+              ✕
             </button>
             <img
               src={selectedImage.src || selectedImage.image}

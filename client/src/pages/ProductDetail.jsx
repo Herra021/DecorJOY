@@ -135,13 +135,13 @@ export default function ProductDetail() {
 
   let waMsg = `Hi Decor Joy, I'm interested in the "${product.title}" decoration setup. I'd like to know availability, customization options and pricing.`;
   if (selectedDate) {
-    waMsg += `\nðŸ“… Preferred Date: ${selectedDate}`;
+    waMsg += `\n📅 Preferred Date: ${selectedDate}`;
   }
   if (preferredSlot) {
-    waMsg += `\nâ° Preferred Timing: ${preferredSlot === "morning" ? "Morning (09:00 - 13:00)" : preferredSlot === "afternoon" ? "Afternoon (13:00 - 17:00)" : "Evening (17:00 - 21:00)"}`;
+    waMsg += `\n⏰ Preferred Timing: ${preferredSlot === "morning" ? "Morning (09:00 - 13:00)" : preferredSlot === "afternoon" ? "Afternoon (13:00 - 17:00)" : "Evening (17:00 - 21:00)"}`;
   }
   if (variantSummary) {
-    waMsg += `\nðŸŽ¨ Preferences: ${variantSummary}`;
+    waMsg += `\n🎨 Preferences: ${variantSummary}`;
   }
   if (addonNames) {
     waMsg += `\n✨ Optional Add-ons: ${addonNames}`;
@@ -199,7 +199,7 @@ export default function ProductDetail() {
               onClick={() => toggleWishlist(product)}
               aria-label={isSaved ? "Remove from wishlist" : "Save to wishlist"}
             >
-              {isSaved ? "â¤ï¸" : "ðŸ¤"}
+              {isSaved ? "❤️" : "🤍"}
             </button>
           </div>
 
@@ -311,7 +311,7 @@ export default function ProductDetail() {
 
           {/* Date & Preferred Setup Timing */}
           <div className="schedule-section">
-            <h4 className="schedule-title">ðŸ“… Preferred Event Date & Setup Timing</h4>
+            <h4 className="schedule-title">📅 Preferred Event Date & Setup Timing</h4>
             <div className="schedule-row">
               <div className="schedule-field">
                 <label className="field-lbl">Event Date</label>
@@ -391,7 +391,7 @@ export default function ProductDetail() {
               className="btn btn-whatsapp action-btn"
               style={{ flex: 1.5, textAlign: "center", textDecoration: "none", fontSize: "1.02rem" }}
             >
-              ðŸ’¬ Enquire on WhatsApp
+              💬 Enquire on WhatsApp
             </a>
             <button
               type="button"
@@ -445,7 +445,7 @@ export default function ProductDetail() {
             className="btn btn-whatsapp sticky-btn"
             style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px", flex: 2 }}
           >
-            <span>ðŸ’¬</span> Enquire on WhatsApp
+            <span>💬</span> Enquire on WhatsApp
           </a>
           <button
             type="button"
