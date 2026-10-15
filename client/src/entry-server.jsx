@@ -11,7 +11,7 @@ import MaintenanceBanner from "./components/MaintenanceBanner";
 
 // Direct imports for SSR to guarantee full synchronous rendering of <h1> and content
 import Home from "./pages/Home";
-import Shop from "./pages/Shop";
+// import Shop removed
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Gallery from "./pages/Gallery";
@@ -48,7 +48,7 @@ export function render(url) {
             <ServerLayout>
               <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/shop" element={<Shop />} />
+                // <Route path="/shop" element={<Shop />} /> removed
                 <Route path="/services" element={<Shop />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
