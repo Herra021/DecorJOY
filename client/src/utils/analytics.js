@@ -51,12 +51,14 @@ export function initTracking() {
   if (typeof window === "undefined") return;
   if (isDoNotTrack() || !hasConsent()) return;
 
-  // 1. Initialize dataLayer for GTM / GA4
+  // 1. Initialize dataLayer for GTM / GA4 without clobbering base gtag
   window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    window.dataLayer.push(arguments);
+  if (typeof window.gtag !== "function") {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
   }
-  window.gtag = gtag;
+  const gtag = window.gtag;
 
   const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID;
   if (gaId && !document.getElementById("ga4-script")) {
@@ -238,4 +240,20 @@ export function trackPurchase(order) {
       transaction_id: order.orderNumber,
     });
   }
+}
+
+/**
+ * Track Google Ads website lead conversion
+ */
+export function trackLeadConversion() {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== "function") {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+  }
+  window.gtag("event", "conversion", {
+    send_to: "AW-18634189068/zRC7CIa07MwdEIzSvLVF",
+  });
 }

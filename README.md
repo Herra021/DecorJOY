@@ -90,6 +90,25 @@ Before running the application, make sure you have:
 
 ---
 
+## 🔥 Firebase Hosting + Cloud Functions Deployment
+
+The project is pre-configured in `firebase.json` to serve the prerendered React storefront from `client/dist` on **Firebase Hosting** and rewrite `/api/**`, `/sitemap.xml`, `/robots.txt`, `/healthz`, and `/readyz` to the Express API exported in `server/firebase.js` (`api` Cloud Function v2 in `asia-south1`).
+
+```bash
+# 1. Build and prerender the frontend for same-origin /api calls
+cd client && npm run build && cd ..
+
+# 2. Select or create your Firebase project (Blaze plan required for Cloud Functions)
+firebase use --add
+
+# 3. Deploy Hosting + Cloud Functions
+firebase deploy
+```
+
+> **Note:** Keep `PORT` and `NODE_ENV` out of `server/.env` because Firebase CLI rejects `PORT` as a reserved Cloud Functions variable. Locally, `server/config/env.js` defaults `PORT` to `5001` and `NODE_ENV` to `development` (or `production` inside Cloud Functions).
+
+---
+
 ## 🚀 1-Click Production VPS Deployment (For Client & Linux Servers)
 
 If deploying on a Linux VPS (Ubuntu / Debian), deploy the entire stack with **one command without writing or changing a single line of code**:

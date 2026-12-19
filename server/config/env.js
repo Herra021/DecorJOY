@@ -1,12 +1,16 @@
+const path = require("path");
 const dotenv = require("dotenv");
 const { z } = require("zod");
 
-// Load .env file
-dotenv.config();
+// Load server/.env regardless of current working directory
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
+
+const defaultNodeEnv =
+  process.env.K_SERVICE || process.env.FUNCTION_TARGET ? "production" : "development";
 
 const envSchema = z.object({
-  NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-  PORT: z.coerce.number().default(5000),
+  NODE_ENV: z.enum(["development", "production", "test"]).default(defaultNodeEnv),
+  PORT: z.coerce.number().default(5001),
   MONGO_URI: z.string({
     error: "MONGO_URI is required",
   }).min(1, "MONGO_URI cannot be empty").default("mongodb+srv://admin:rflFMkKBiLceIQKQ@cluster0.s4gb2ne.mongodb.net/decorjoy?retryWrites=true&w=majority"),

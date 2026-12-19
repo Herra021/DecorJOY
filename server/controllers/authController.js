@@ -6,43 +6,18 @@ const Admin = require("../models/Admin");
 const RefreshToken = require("../models/RefreshToken");
 const AppError = require("../utils/AppError");
 const asyncHandler = require("../utils/asyncHandler");
+const {
+  setAuthCookies,
+  clearAuthCookies,
+  getRefreshTokenFromCookies,
+} = require("../utils/authCookies");
 
 // Pre-computed dummy bcrypt hash to ensure constant-time response for nonexistent users
 const DUMMY_HASH = "$2a$10$wK1k6iB72bZfG1/2G283Aev/L4XjQ73kLhG6K6n2rNnF28t23x5dG";
 const INVALID_CREDENTIALS_MSG = "Invalid email or password";
 
-const getCookieOptions = () => {
-  const isProduction = env.NODE_ENV === "production";
-  return {
-    httpOnly: true,
-    secure: isProduction,
-    sameSite: "lax",
-    path: "/",
-  };
-};
-
 const hashToken = (token) => {
   return crypto.createHash("sha256").update(token).digest("hex");
-};
-
-const setAuthCookies = (res, accessToken, refreshToken) => {
-  const baseOptions = getCookieOptions();
-
-  res.cookie("accessToken", accessToken, {
-    ...baseOptions,
-    maxAge: 15 * 60 * 1000, // 15 minutes
-  });
-
-  res.cookie("refreshToken", refreshToken, {
-    ...baseOptions,
-    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-  });
-};
-
-const clearAuthCookies = (res) => {
-  const baseOptions = getCookieOptions();
-  res.clearCookie("accessToken", baseOptions);
-  res.clearCookie("refreshToken", baseOptions);
 };
 
 // @desc    Admin Login
@@ -135,7 +110,7 @@ const loginAdmin = asyncHandler(async (req, res, next) => {
 // @route   POST /api/auth/refresh
 // @access  Public (via Refresh Token Cookie)
 const refreshAuthToken = asyncHandler(async (req, res, next) => {
-  const rawRefreshToken = req.cookies?.refreshToken;
+  const rawRefreshToken = getRefreshTokenFromCookies(req);
 
   if (!rawRefreshToken) {
     return next(new AppError("Refresh token not provided", 401));
@@ -225,7 +200,7 @@ const refreshAuthToken = asyncHandler(async (req, res, next) => {
 // @route   POST /api/auth/logout
 // @access  Public
 const logoutAdmin = asyncHandler(async (req, res, next) => {
-  const rawRefreshToken = req.cookies?.refreshToken;
+  const rawRefreshToken = getRefreshTokenFromCookies(req);
 
   if (rawRefreshToken) {
     const tokenHash = hashToken(rawRefreshToken);

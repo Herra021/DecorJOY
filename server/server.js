@@ -37,6 +37,14 @@ app.use(httpLogger);
 // tagged with crossorigin attribute can be loaded correctly by the browser.
 app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" },
+  contentSecurityPolicy: {
+    directives: {
+      imgSrc: ["'self'", "data:", "https:"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "https://www.googletagmanager.com"],
+      connectSrc: ["'self'", "https://www.google-analytics.com", "https://www.googletagmanager.com", "https://*.google-analytics.com", "https://www.google.com"],
+      upgradeInsecureRequests: env.NODE_ENV === "production" ? [] : null,
+    },
+  },
 }));
 
 // 4. Response Compression
@@ -44,20 +52,30 @@ app.use(compression());
 
 // 5. CORS with explicit allowlist (No "*", credentials true)
 app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (such as mobile apps, curl, health checks)
-      if (!origin) return callback(null, true);
+  cors((req, callback) => {
+    const origin = req.header("Origin");
+    // Allow requests with no origin (such as mobile apps, curl, health checks)
+    if (!origin) return callback(null, { origin: true, credentials: true });
 
-      if (env.clientOrigins.includes(origin)) {
-        return callback(null, true);
+    if (env.clientOrigins.includes(origin)) {
+      return callback(null, { origin: true, credentials: true });
+    }
+
+    // Allow same-origin requests behind Firebase Hosting / reverse proxy
+    const forwardedHost = (req.header("x-forwarded-host") || req.header("host") || "")
+      .split(",")[0]
+      .trim();
+    try {
+      if (forwardedHost && new URL(origin).host === forwardedHost) {
+        return callback(null, { origin: true, credentials: true });
       }
+    } catch {
+      // Invalid Origin header falls through to rejection
+    }
 
-      return callback(
-        new AppError(`Origin '${origin}' not permitted by CORS policy`, 403)
-      );
-    },
-    credentials: true,
+    return callback(
+      new AppError(`Origin '${origin}' not permitted by CORS policy`, 403)
+    );
   })
 );
 

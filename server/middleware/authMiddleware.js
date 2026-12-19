@@ -3,13 +3,15 @@ const { env } = require("../config/env");
 const Admin = require("../models/Admin");
 const AppError = require("../utils/AppError");
 const asyncHandler = require("../utils/asyncHandler");
+const { getAccessTokenFromCookies } = require("../utils/authCookies");
 
 const protect = asyncHandler(async (req, res, next) => {
   let token;
 
-  // 1. Prioritize httpOnly cookie
-  if (req.cookies && req.cookies.accessToken) {
-    token = req.cookies.accessToken;
+  // 1. Prioritize httpOnly cookie (supports standard cookies and Firebase __session)
+  const cookieToken = getAccessTokenFromCookies(req);
+  if (cookieToken) {
+    token = cookieToken;
   }
   // 2. Fallback to Bearer token in Authorization header
   else if (

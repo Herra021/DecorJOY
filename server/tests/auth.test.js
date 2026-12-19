@@ -9,6 +9,7 @@ const { protect, authorize } = require("../middleware/authMiddleware");
 const Admin = require("../models/Admin");
 const RefreshToken = require("../models/RefreshToken");
 const { hashToken } = require("../controllers/authController");
+const { getAccessTokenFromCookies, getRefreshTokenFromCookies } = require("../utils/authCookies");
 
 describe("Authentication & Authorization Security", () => {
   // 1. Role-based authorization middleware
@@ -207,6 +208,29 @@ describe("Authentication & Authorization Security", () => {
 
       const isCompromised = !!tokenDoc.revokedAt;
       assert.equal(isCompromised, true);
+    });
+  });
+
+  // 5. Firebase Hosting __session cookie fallback
+  describe("Firebase __session Cookie Fallback", () => {
+    test("Reads accessToken and refreshToken from __session JSON cookie when direct cookies are stripped", () => {
+      const req = {
+        cookies: {
+          __session: JSON.stringify({
+            accessToken: "acc_tok_123",
+            refreshToken: "ref_tok_456",
+          }),
+        },
+      };
+
+      assert.equal(getAccessTokenFromCookies(req), "acc_tok_123");
+      assert.equal(getRefreshTokenFromCookies(req), "ref_tok_456");
+    });
+
+    test("Ignores malformed __session cookie safely", () => {
+      const req = { cookies: { __session: "{not-json" } };
+      assert.equal(getAccessTokenFromCookies(req), null);
+      assert.equal(getRefreshTokenFromCookies(req), null);
     });
   });
 });

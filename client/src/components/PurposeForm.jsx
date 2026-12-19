@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { getPurposeForm, submitPurposeForm } from "../services/api";
 import { usePublicSettings } from "../context/SettingsContext";
+import { trackLeadConversion } from "../utils/analytics";
 import "../styles/purposeForm.css";
 
 function PurposeForm({ formKey, onCancel, onSuccess }) {
@@ -249,6 +250,7 @@ function PurposeForm({ formKey, onCancel, onSuccess }) {
 
       // Clear draft on success
       localStorage.removeItem(`draft_purpose_${formKey}`);
+      trackLeadConversion();
       setSuccessData(data);
       if (onSuccess) {
         onSuccess(data);
