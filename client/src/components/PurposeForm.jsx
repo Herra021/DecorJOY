@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { getPurposeForm, submitPurposeForm } from "../services/api";
 import { usePublicSettings } from "../context/SettingsContext";
-import { trackLeadConversion } from "../utils/analytics";
 import "../styles/purposeForm.css";
 
 function PurposeForm({ formKey, onCancel, onSuccess }) {
+  const navigate = useNavigate();
   const { cleanWhatsapp } = usePublicSettings();
   const [schema, setSchema] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -250,11 +251,21 @@ function PurposeForm({ formKey, onCancel, onSuccess }) {
 
       // Clear draft on success
       localStorage.removeItem(`draft_purpose_${formKey}`);
-      trackLeadConversion();
       setSuccessData(data);
       if (onSuccess) {
         onSuccess(data);
       }
+      const refParam = data.submissionId
+        ? `?ref=${encodeURIComponent(String(data.submissionId))}`
+        : "";
+      navigate(`/thank-you${refParam}`, {
+        state: {
+          submissionId: data.submissionId,
+          message: data.message,
+          whatsappUrl: data.whatsappUrl,
+          purposeTitle: schema?.title || "Event Decoration",
+        },
+      });
     } catch (err) {
       setSubmitError(
         err.response?.data?.message || err.message || "Failed to submit request. Please try again."

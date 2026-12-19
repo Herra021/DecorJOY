@@ -21,6 +21,7 @@ const About = React.lazy(() => import("./pages/About"));
 const Contact = React.lazy(() => import("./pages/Contact"));
 const PlanMyEvent = React.lazy(() => import("./pages/PlanMyEvent"));
 const LocalityPage = React.lazy(() => import("./pages/LocalityPage"));
+const ThankYou = React.lazy(() => import("./pages/ThankYou"));
 
 // Admin Portal Pages (Code-split with React.lazy)
 const AdminLogin = React.lazy(() => import("./admin/AdminLogin"));
@@ -138,6 +139,7 @@ function App() {
               <Route path="gallery" element={<Gallery />} />
               <Route path="about" element={<About />} />
               <Route path="contact" element={<Contact />} />
+              <Route path="thank-you" element={<ThankYou />} />
               <Route path="locations/:slug" element={<LocalityPage />} />
             </Route>
 

@@ -23,12 +23,20 @@ const ROUTES_TO_PRERENDER = [
   "/contact",
   "/gallery",
   "/plan-my-event",
+  "/thank-you",
   "/locations/dlf-phase-5",
   "/locations/golf-course-road",
   "/locations/cyber-city",
   "/locations/sohna-road",
   "/locations/sector-57-gurugram",
 ];
+
+const LEAD_CONVERSION_SNIPPET = `
+  <!-- Event snippet for Website lead conversion page -->
+  <script>
+    window.__leadConversionHeadFired = true;
+    gtag('event', 'conversion', {'send_to': 'AW-18634189068/zRC7CIa07MwdEIzSvLVF'});
+  </script>`;
 
 async function prerender() {
   console.log("⚡ Starting static route prerendering for SEO...");
@@ -61,10 +69,18 @@ async function prerender() {
       }
 
       // Inject rendered app HTML into #root
-      const pageHtml = template.replace(
+      let pageHtml = template.replace(
         '<div id="root"></div>',
         `<div id="root">${html}</div>`
       );
+
+      // Inject Google Ads conversion event snippet in <head> right after the Google tag on /thank-you
+      if (route === "/thank-you") {
+        pageHtml = pageHtml.replace(
+          "gtag('config', 'AW-18634189068');\n  </script>",
+          `gtag('config', 'AW-18634189068');\n  </script>${LEAD_CONVERSION_SNIPPET}`
+        );
+      }
 
       // Determine output file path
       const outDir = route === "/" ? DIST_DIR : path.resolve(DIST_DIR, route.slice(1));

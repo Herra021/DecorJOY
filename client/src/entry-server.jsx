@@ -17,6 +17,7 @@ import Contact from "./pages/Contact";
 import Gallery from "./pages/Gallery";
 import PlanMyEvent from "./pages/PlanMyEvent";
 import LocalityPage from "./pages/LocalityPage";
+import ThankYou from "./pages/ThankYou";
 
 function ServerLayout({ children }) {
   return (
@@ -52,6 +53,7 @@ export function render(url) {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/plan-my-event" element={<PlanMyEvent />} />
+                <Route path="/thank-you" element={<ThankYou />} />
                 <Route path="/locations/:slug" element={<LocalityPage />} />
               </Routes>
             </ServerLayout>

@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import WhatsAppButton from "../components/WhatsAppButton";
 import CallButton from "../components/CallButton";
 import PurposeForm from "../components/PurposeForm";
 import { usePublicSettings } from "../context/SettingsContext";
 import { createInquiry } from "../services/api";
-import { trackLeadConversion } from "../utils/analytics";
 import SEO from "../components/SEO";
 import { buildLocalBusinessJsonLd, buildBreadcrumbJsonLd } from "../utils/jsonLd";
 import "../styles/contact.css";
@@ -18,6 +17,7 @@ function Contact() {
     { name: "Contact & Booking", url: "/contact" },
   ]);
   const routerLocation = useLocation();
+  const navigate = useNavigate();
   const searchParams = new URLSearchParams(routerLocation.search);
   const prefilledService = searchParams.get("service") || "";
 
@@ -87,10 +87,9 @@ function Contact() {
     try {
       setLoading(true);
       const res = await createInquiry(formData);
-      trackLeadConversion();
-      setSuccessMessage(
-        res.data?.message || "Thank you! Your booking inquiry has been submitted. Our team will contact you within 2 hours."
-      );
+      const confirmationMsg =
+        res.data?.message || "Thank you! Your booking inquiry has been submitted. Our team will contact you within 2 hours.";
+      setSuccessMessage(confirmationMsg);
       // Reset form
       setFormData({
         name: "",
@@ -101,6 +100,12 @@ function Contact() {
         message: "",
       });
       setValidationErrors({});
+      navigate("/thank-you", {
+        state: {
+          message: confirmationMsg,
+          purposeTitle: formData.eventType || "Event Decoration",
+        },
+      });
     } catch (error) {
       console.error("Submission Error:", error);
       setErrorMessage(

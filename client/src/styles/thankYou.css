@@ -1,0 +1,135 @@
+.thank-you-page {
+  background-color: #fafaf8;
+  padding: 40px 16px 88px;
+}
+
+.thank-you-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 32px 18px;
+  text-align: center;
+}
+
+.thank-you-badge {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thank-you-tagline {
+  display: inline-block;
+  background: #fff8e7;
+  color: #996515;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.thank-you-title {
+  font-family: var(--font-heading, "Playfair Display", serif);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  color: #1a1a1a;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+.thank-you-desc {
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto 20px;
+}
+
+.thank-you-ref {
+  display: inline-block;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 24px;
+  margin-bottom: 22px;
+}
+
+.thank-you-ref span {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.thank-you-ref strong {
+  font-size: 1.25rem;
+  color: #0f172a;
+}
+
+.thank-you-whatsapp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.thank-you-whatsapp-btn {
+  min-height: 48px;
+  padding: 12px 26px;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.thank-you-hint {
+  font-size: 0.88rem;
+  color: #64748b;
+  max-width: 440px;
+}
+
+.thank-you-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.thank-you-links .btn {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .thank-you-page {
+    padding: 56px 24px 96px;
+  }
+
+  .thank-you-card {
+    padding: 44px 40px;
+    border-radius: 20px;
+  }
+
+  .thank-you-links {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
