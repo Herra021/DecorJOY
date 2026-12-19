@@ -50,6 +50,11 @@ app.use(helmet({
 // 4. Response Compression
 app.use(compression());
 
+const FIREBASE_HOSTING_ORIGINS = [
+  "https://decor-joy-gurgaon.web.app",
+  "https://decor-joy-gurgaon.firebaseapp.com",
+];
+
 // 5. CORS with explicit allowlist (No "*", credentials true)
 app.use(
   cors((req, callback) => {
@@ -57,7 +62,7 @@ app.use(
     // Allow requests with no origin (such as mobile apps, curl, health checks)
     if (!origin) return callback(null, { origin: true, credentials: true });
 
-    if (env.clientOrigins.includes(origin)) {
+    if (env.clientOrigins.includes(origin) || FIREBASE_HOSTING_ORIGINS.includes(origin)) {
       return callback(null, { origin: true, credentials: true });
     }
 
