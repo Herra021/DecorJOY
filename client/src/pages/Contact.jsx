@@ -234,7 +234,7 @@ function Contact() {
                   <div className="info-text">
                     <h4>Phone Number</h4>
                     <p>
-                      <a href={`tel:${cleanPhone}`}>{phone}</a>
+                      <a href={`tel:+${(cleanPhone || "917015767715").replace(/^\+/, "")}`}>{phone}</a>
                     </p>
                   </div>
                 </div>

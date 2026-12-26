@@ -137,7 +137,7 @@ function About() {
               <strong>Decor Joy Gurgaon:</strong> 166GF, Sector 57, Housing Board Colony, Gurugram, Haryana. Proudly serving DLF, Golf Course Road, Sohna Road, Sushant Lok, and all surrounding areas.
             </p>
             <div style={{ display: "flex", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
-              <a href={`tel:${cleanPhone}`} className="btn btn-outline">
+              <a href={`tel:+${(cleanPhone || "917015767715").replace(/^\+/, "")}`} className="btn btn-outline">
                 Call {phone}
               </a>
               <WhatsAppButton

@@ -163,7 +163,7 @@ function Footer() {
                 <span className="footer-contact-icon">📞</span>
                 <div>
                   <strong>Phone:</strong><br />
-                  <a href={`tel:${cleanPhone}`} style={{ color: "#ffffff" }}>
+                  <a href={`tel:+${(cleanPhone || "917015767715").replace(/^\+/, "")}`} style={{ color: "#ffffff" }}>
                     {phone}
                   </a>
                 </div>

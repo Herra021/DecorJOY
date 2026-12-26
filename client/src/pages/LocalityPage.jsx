@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { LOCALITIES } from "../data/localities";
 import { usePublicSettings } from "../context/SettingsContext";
 import SEO from "../components/SEO";
+import CallButton from "../components/CallButton";
 import {
   buildLocalBusinessJsonLd,
   buildBreadcrumbJsonLd,
@@ -239,6 +240,7 @@ export default function LocalityPage() {
           </div>
         </div>
       </section>
+      <CallButton isFloating={true} />
     </div>
   );
 }

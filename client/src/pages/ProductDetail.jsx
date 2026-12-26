@@ -16,7 +16,7 @@ import "../styles/productDetail.css";
 export default function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { cleanWhatsapp, business, serviceablePincodes } = usePublicSettings();
+  const { cleanWhatsapp, cleanPhone, business, serviceablePincodes } = usePublicSettings();
   const { isInWishlist, toggleWishlist } = useShop();
 
   // 1. Fetch Package Data
@@ -438,6 +438,16 @@ export default function ProductDetail() {
           </span>
         </div>
         <div className="sticky-btns">
+          <a
+            href={`tel:+${(cleanPhone || "917015767715").replace(/^\+/, "")}`}
+            className="btn btn-call sticky-btn-icon"
+            aria-label="Call Decor Joy Gurgaon"
+            title="Call Decor Joy Gurgaon"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.11-.21c1.21.48 2.53.74 3.88.74a1 1 0 011 1v3.5a1 1 0 01-1 1C9.58 22 2 14.42 2 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.26 2.67.74 3.88a1 1 0 01-.21 1.11l-2.41 2.8z"/>
+            </svg>
+          </a>
           <a
             href={waUrl}
             target="_blank"

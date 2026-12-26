@@ -112,6 +112,26 @@
   flex-shrink: 0;
 }
 
+.nav-call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--gold);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(184, 137, 50, 0.25);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.nav-call-btn:hover {
+  background-color: var(--dark-gold);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
 .nav-whatsapp-btn {
   display: inline-flex;
   align-items: center;
@@ -195,6 +215,10 @@
   .nav-links-desktop,
   .navbar-actions .nav-whatsapp-btn {
     display: none !important;
+  }
+
+  .navbar-actions {
+    gap: 8px;
   }
 
   .hamburger-btn {

@@ -1,8 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import WhatsAppButton from "./WhatsAppButton";
+import CallButton from "./CallButton";
 import SearchAutocomplete from "./SearchAutocomplete";
 import { useShop } from "../context/ShopContext";
+import { usePublicSettings } from "../context/SettingsContext";
 import "../styles/navbar.css";
 
 const CATEGORY_ITEMS = [
@@ -24,6 +26,8 @@ function Navbar() {
     wishlist,
     setIsWishlistOpen,
   } = useShop();
+  const { phone, cleanPhone } = usePublicSettings();
+  const telUrl = `tel:+${(cleanPhone || "917015767715").replace(/^\+/, "")}`;
 
   const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
   const closeMobileMenu = () => {
@@ -236,6 +240,18 @@ function Navbar() {
             )}
           </button>
 
+          {/* Direct Phone Call Icon (Always visible on mobile & desktop) */}
+          <a
+            href={telUrl}
+            className="nav-call-btn"
+            aria-label={`Call Decor Joy Gurgaon (${phone || "+91 7015767715"})`}
+            title={`Call ${phone || "+91 7015767715"}`}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.11-.21c1.21.48 2.53.74 3.88.74a1 1 0 011 1v3.5a1 1 0 01-1 1C9.58 22 2 14.42 2 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.26 2.67.74 3.88a1 1 0 01-.21 1.11l-2.41 2.8z"/>
+            </svg>
+          </a>
+
           {/* WhatsApp Direct Action */}
           <WhatsAppButton
             text="WhatsApp Us"
@@ -361,6 +377,10 @@ function Navbar() {
         </div>
 
         <div className="mobile-nav-actions">
+          <CallButton
+            text={`Call ${phone || "+91 7015767715"}`}
+            className="btn btn-call"
+          />
           <WhatsAppButton
             text="Chat on WhatsApp (Fastest)"
             message="Hello Decor Joy Gurgaon! I'd like to check date availability for decoration."

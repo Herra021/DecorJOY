@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import WhatsAppButton from "./WhatsAppButton";
+import CallButton from "./CallButton";
 import { getOptimizedImageUrl, getImageSrcSet } from "../utils/cloudinary";
 import "../styles/hero.css";
 
@@ -44,12 +45,16 @@ function Hero() {
             We discuss your venue, design the aesthetic, and craft a stunning setup anywhere in Gurugram.
           </p>
 
-          {/* Core Conversion CTAs: WhatsApp Primary + Plan My Event Secondary */}
+          {/* Core Conversion CTAs: WhatsApp Primary + Call + Plan My Event Secondary */}
           <div className="hero-cta-group">
             <WhatsAppButton
               text="WhatsApp Us"
               className="btn btn-whatsapp hero-btn-main"
               message="Hi Decor Joy, I'm planning an event in Gurgaon and would like to discuss decoration setups, themes, and pricing."
+            />
+            <CallButton
+              text="Call Now"
+              className="btn btn-call hero-btn-sub"
             />
             <Link to="/plan-my-event" className="btn btn-gold hero-btn-sub">
               ✨ Plan My Event

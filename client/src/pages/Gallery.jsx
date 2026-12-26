@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import GalleryCard from "../components/GalleryCard";
+import CallButton from "../components/CallButton";
 import { getGallery } from "../services/api";
 import { usePublicSettings } from "../context/SettingsContext";
 import SEO from "../components/SEO";
@@ -500,6 +501,7 @@ function Gallery() {
           </div>
         </div>
       )}
+      <CallButton isFloating={true} />
     </div>
   );
 }
